@@ -2,7 +2,7 @@ RcloneExplorer is an Android application that integrates cloud providers using [
 
 ## Table of Contents
 - [Basic Setup](#basic-setup)
-- [RcloneExplorer 1.9 feature preview](#rcloneexplorer-18-feature-preview)
+- [RcloneExplorer 1.9 feature preview](#rcloneexplorer-19-feature-preview)
    - [Adding Local Storage (SAF)](#adding-local-storage-saf)
    - [Accessing cloud content from other apps (VCP)](#accessing-cloud-content-from-other-apps-vcp)
 
