@@ -2,7 +2,7 @@ RcloneExplorer is an Android application that integrates cloud providers using [
 
 ## Table of Contents
 - [Basic Setup](#basic-setup)
-- [RcloneExplorer 1.8 feature preview](#rcloneexplorer-18-feature-preview)
+- [RcloneExplorer 1.9 feature preview](#rcloneexplorer-18-feature-preview)
    - [Adding Local Storage (SAF)](#adding-local-storage-saf)
    - [Accessing cloud content from other apps (VCP)](#accessing-cloud-content-from-other-apps-vcp)
 
@@ -13,13 +13,13 @@ There are various types of remotes and rcloneExplorer supports all storage remot
 
 Keep in mind that rclone does not supports all features on all remotes (see [optional feature matrix](https://rclone.org/overview/#optional-features))- and for larger file operations, you need both a stable network connection and enough battery.
 
-## RcloneExplorer 1.8 feature preview
+## RcloneExplorer 1.9 feature preview
 ### Adding local storage (SAF)
 *Feature Quality: Beta, data loss can occur but generally shouldn't.*
 
 Starting in Android 10, applications no longer have direct access to user-visible file storage. As a result, rclone can no longer access your files using standard Linux file APIs and your "local" remotes won't be very useful.
 
-Starting in version 1.8.0, rcloneExplorer features a new storage frontend/backend system that uses the [Storage Access Framework](https://developer.android.com/guide/topics/providers/document-provider), an Android 4.4+ system for managing file and file tree-like content. You must enable this feature in ```Settings```> ```File Access```>```Enable SAF Client Preview```. Then you can add any SAF-accessible storage location using ```Add Storage```.
+Starting in version 1.9.0, rcloneExplorer features a new storage frontend/backend system that uses the [Storage Access Framework](https://developer.android.com/guide/topics/providers/document-provider), an Android 4.4+ system for managing file and file tree-like content. You must enable this feature in ```Settings```> ```File Access```>```Enable SAF Client Preview```. Then you can add any SAF-accessible storage location using ```Add Storage```.
 
 This will launch the system's file manager, allowing you to grant access to any storage location.
 
@@ -33,7 +33,7 @@ Note that storage provided by third party apps can currently not be correctly re
 ### Accessing cloud content from other apps (VCP)
 *Feature Quality: Preview, data loss is expected!*
 
-In addition to to reading local storage via the Storage Access Framework, rcloneExplorer version 1.8.0+ can allow other apps to access files on your cloud remotes *from within those apps*. You must enable this feature in ```Settings```> ```File Access```>```Enable Content Provider Preview```. Other apps can then be granted access to cloud files, just like rcloneExplorer uses these interfaces to access local content. 
+In addition to to reading local storage via the Storage Access Framework, rcloneExplorer version 1.9.0+ can allow other apps to access files on your cloud remotes *from within those apps*. You must enable this feature in ```Settings```> ```File Access```>```Enable Content Provider Preview```. Other apps can then be granted access to cloud files, just like rcloneExplorer uses these interfaces to access local content. 
 
 #### App Compatibility
 Generally, all apps *should* be compatible if they have implemented SAF correctly, but the ones below were actually tested.
