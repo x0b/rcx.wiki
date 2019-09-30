@@ -4,8 +4,10 @@ RcloneExplorer is an Android application that integrates cloud providers using [
 
 ## Table of Contents
 - [Basic Setup](#basic-setup)
-- [RcloneExplorer 1.9 feature preview](#rcloneexplorer-19-feature-preview)
-   - [Adding Local Storage (SAF)](#adding-local-storage-saf)
+- [Adding Local Storage (SAF)](#adding-local-storage-saf)
+   - [Selecting a storage location](#selecting-a-storage-location)
+   - [My SD card or internal storage is not displayed in the list](#my-sd-card-or-internal-storage-is-not-displayed-in-the-list)
+- [RcloneExplorer 1.10 feature preview](#rcloneexplorer-110-feature-preview)
    - [Accessing cloud content from other apps (VCP)](#accessing-cloud-content-from-other-apps-vcp)
 
 ## Basic Setup
@@ -15,8 +17,7 @@ There are various types of remotes and rcloneExplorer supports all storage remot
 
 Keep in mind that rclone does not supports all features on all remotes (see [optional feature matrix](https://rclone.org/overview/#optional-features))- and for larger file operations, you need both a stable network connection and enough battery.
 
-## RcloneExplorer 1.9 feature preview
-### Adding local storage (SAF)
+## Adding local storage (SAF)
 *Feature Quality: Beta, data loss can occur but generally shouldn't.*
 
 Starting in Android 10, applications no longer have direct access to user-visible file storage. As a result, rclone can no longer access your files using standard Linux file APIs and your "local" remotes won't be very useful.
@@ -25,6 +26,26 @@ Starting in version 1.9.0, rcloneExplorer features a new storage frontend/backen
 
 This will launch the system's file manager, allowing you to grant access to any storage location.
 
+### Selecting a storage location
+1. Select "Add Storage". The system file manager will open. 
+<img src="https://github.com/x0b/rcloneExplorer/wiki/media/saf_open.png" width="300">
+
+2. Open the left hand drawer ☰. A list of storage locations be shown, depending on whether your system has a hardware SD card or a USB drive attached. 
+<img src="https://github.com/x0b/rcloneExplorer/wiki/media/saf_drawer.png" width="300">
+
+3. Select a storage location by tapping the drawer item. Then, tap "SELECT <Name of location>" on the bottom to give rcloneExplorer access to this storage location. 
+<img src="https://github.com/x0b/rcloneExplorer/wiki/media/saf_select_storage.png" width="300">
+
+### My SD card or internal storage is not displayed in the list
+On some devices, not all accessible storage locations are displayed by default. When the system file manager opens, you can tap on the right hand menu: ⋮
+
+<img src="https://github.com/x0b/rcloneExplorer/wiki/media/recent.png" width="400">
+<img src="https://github.com/x0b/rcloneExplorer/wiki/media/recent_menu.png" width="400">
+
+And then select "Show internal storage". Afterwards, all storage locations should be visible.
+
+<img src="https://github.com/x0b/rcloneExplorer/wiki/media/drawer_all.png" width="400">
+
 #### App Compatibility
 Note that storage provided by third party apps can currently not be correctly read by the internal rclone and is therefore inaccessible.
 
@@ -32,10 +53,11 @@ Note that storage provided by third party apps can currently not be correctly re
 - Android: access Internal Storage, SD cards, USB drives
 - [exFAT/NTFS for USB by Paragon Software](https://play.google.com/store/apps/details?id=com.paragon.tcplugins_ntfs_ro) - does not work. 
 
+## RcloneExplorer 1.10 feature preview
 ### Accessing cloud content from other apps (VCP)
 *Feature Quality: Preview, data loss is expected!*
 
-In addition to to reading local storage via the Storage Access Framework, rcloneExplorer version 1.9.0+ can allow other apps to access files on your cloud remotes *from within those apps*. You must enable this feature in ```Settings```> ```File Access```>```Enable Content Provider Preview```. Other apps can then be granted access to cloud files, just like rcloneExplorer uses these interfaces to access local content. 
+In addition to to reading local storage via the Storage Access Framework, rcloneExplorer version 1.10.0+ can allow other apps to access files on your cloud remotes *from within those apps*. You must enable this feature in ```Settings```> ```File Access```>```Enable Content Provider Preview```. Other apps can then be granted access to cloud files, just like rcloneExplorer uses these interfaces to access local content. 
 
 #### App Compatibility
 Generally, all apps *should* be compatible if they have implemented SAF correctly, but the ones below were actually tested.
