@@ -47,7 +47,7 @@ This inversion of parameter semantics is a [POLA](https://en.wikipedia.org/wiki/
 Also, serving a remotes content without username or password (see the null/null) is security-sensitive even with ```localhostOnly = true```. 
 
 ## Consequences
- - The overload has been removed because it can not be used securely
+ - The overload has been removed because it can not be used securely. Instead, every time an image server is started, a new random access key is generated. Also, the image server has been restricted to localhost.
  - A review of all other ```rclone.serve(..)``` dependants was conducted. 
 
    **Results**
