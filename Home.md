@@ -65,19 +65,31 @@ Generally, all apps *should* be compatible if they have implemented SAF correctl
 However, most applications seem to expect only disk-based files and therefore don't work correctly with streamed files like rcloneExplorer provides. Android 8 and above work much better here since we can hook into the system's fuse layer and make even cloud files seem like actual files.
 
 ##### Full Tree Access ([Intent#ACTION_OPEN_DOCUMENT_TREE](https://developer.android.com/reference/android/content/Intent.html#ACTION_OPEN_DOCUMENT_TREE))
-- [DocumentsUI](https://source.android.com/devices/architecture/modular-system/documentsui) ("Files" app on Android 10, "Downloads" on previous versions). Unless your file explorer proxies the file to the opening application, you have to use this to get correct permissions for the opening application.
+Applications that requrest to access the whole rclone file tree. Note that document editing applications are however only really useful if they can both read and write the document file (which is not granted by default from DocumentsUI). For this functionality look in the [section on single documents](#open-a-single-file-intentaction_open_document) for more details.
+- [DocumentsUI](https://source.android.com/devices/architecture/modular-system/documentsui) ("Files" app on Android 10, "Downloads" on previous versions). Unless your file explorer proxies the file to the opening application, you have to use this to get correct permissions for the opening application. 
    - [MediaInfo](https://play.google.com/store/apps/details?id=net.mediaarea.mediainfo) - worked with mp3, mp4 and mkv
    - [VLC](https://play.google.com/store/apps/details?id=org.videolan.vlc) - worked with mp3, mp4 and mkv
-   - [Excel](https://play.google.com/store/apps/details?id=com.microsoft.office.excel) - works: xlsx (readonly)
+   - [Microsoft Excel](https://play.google.com/store/apps/details?id=com.microsoft.office.excel) - works: xlsx (readonly)
+   - [Google Docs](https://play.google.com/store/apps/details?id=com.google.android.apps.docs) - works including editing, but you need to select the storage location on the first save. This location can be back on the remote. All further saves will be done automatically.
    - [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox) - does not work at all
    - [Google Fotos](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) - works: png
-   - [Word](https://play.google.com/store/apps/details?id=com.microsoft.office.word) - works: docx (readonly)
+   - [Microsoft Word](https://play.google.com/store/apps/details?id=com.microsoft.office.word) - works: docx (readonly)
    - [ZArchiver](https://play.google.com/store/apps/details?id=ru.zdevs.zarchiver) - does not work at all (tested zip, 7z)
 - [Total Commander](https://play.google.com/store/apps/details?id=com.ghisler.android.TotalCommander) - file browsing only, no read/write operations
 
 ##### Open A Single File ([Intent#ACTION_OPEN_DOCUMENT](https://developer.android.com/reference/android/content/Intent.html#ACTION_OPEN_DOCUMENT))
-- [OneDrive](https://play.google.com/store/apps/details?id=com.microsoft.skydrive) - upload unstable
-- [Google Drive](https://play.google.com/store/apps/details?id=com.google.android.apps.docs) - upload fails
+- [OneDrive](https://play.google.com/store/apps/details?id=com.microsoft.skydrive) - upload stable
+- [Google Docs](https://play.google.com/store/apps/details?id=com.google.android.apps.docs)
+  
+   Google Docs purposefully excludes other cloud providers by passing [LOCAL_ONLY](https://developer.android.com/reference/android/provider/DocumentsContract.Root.html#FLAG_LOCAL_ONLY). By default, rcloneExplorer will claim to be LOCAL_ONLY to show up when docs requests a file. You disable this behaviour in the settings. Apart from this however, Docs works very well with the rclone provider and can open, edit and save files on any remote seamlessly, as long as the file sizes are reasonable.
+- [Microsoft Word](https://play.google.com/store/apps/details?id=com.microsoft.office.word)
+
+   Opening, editing and saving of documents works fine with reasonable file sizes.
 
 ##### Create A Single File ([Intent#ACTION_CREATE_DOCUMENT](https://developer.android.com/reference/android/content/Intent.html#ACTION_CREATE_DOCUMENT))
 - (none)
+
+#### Search functionality
+Search functionality is currently very basic. It will perform a case-insensitive contains-operation on known file paths for a remote, i.e. you can only search folders that are you have browsed before in that session which have not yet been evicted from the cache due to low ram. 
+
+If there is enough user demand other solutions might be implemented in the future, e.g. an offline index cache or similar solutions. Note however that indexing operations can be expensive in terms of api quotas (or just simply if you pay per api call) and would have to be performed regularly to pick up changes.
