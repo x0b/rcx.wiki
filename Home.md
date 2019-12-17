@@ -7,7 +7,7 @@ RcloneExplorer is an Android application that integrates cloud providers using [
 - [Adding Local Storage (SAF)](#adding-local-storage-saf)
    - [Selecting a storage location](#selecting-a-storage-location)
    - [My SD card or internal storage is not displayed in the list](#my-sd-card-or-internal-storage-is-not-displayed-in-the-list)
-- [RcloneExplorer 1.10 feature preview](#rcloneexplorer-110-feature-preview)
+- [RcloneExplorer 1.11 feature preview](#rcloneexplorer-111-feature-preview)
    - [Accessing cloud content from other apps (VCP)](#accessing-cloud-content-from-other-apps-vcp)
 
 ## Basic Setup
@@ -53,7 +53,7 @@ Note that storage provided by third party apps can currently not be correctly re
 - Android: access Internal Storage, SD cards, USB drives
 - [exFAT/NTFS for USB by Paragon Software](https://play.google.com/store/apps/details?id=com.paragon.tcplugins_ntfs_ro) - does not work. 
 
-## RcloneExplorer 1.10 feature preview
+## RcloneExplorer 1.11 feature preview
 ### Accessing cloud content from other apps (VCP)
 *Feature Quality: Preview, data loss is expected!*
 
