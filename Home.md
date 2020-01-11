@@ -7,7 +7,7 @@ RcloneExplorer is an Android application that integrates cloud providers using [
 - [Adding Local Storage (SAF)](#adding-local-storage-saf)
    - [Selecting a storage location](#selecting-a-storage-location)
    - [My SD card or internal storage is not displayed in the list](#my-sd-card-or-internal-storage-is-not-displayed-in-the-list)
-- [RcloneExplorer 1.11 feature preview](#rcloneexplorer-111-feature-preview)
+- [RcloneExplorer feature preview](#rcloneexplorer-feature-preview)
    - [Accessing cloud content from other apps (VCP)](#accessing-cloud-content-from-other-apps-vcp)
 
 ## Basic Setup
@@ -53,11 +53,13 @@ Note that storage provided by third party apps can currently not be correctly re
 - Android: access Internal Storage, SD cards, USB drives
 - [exFAT/NTFS for USB by Paragon Software](https://play.google.com/store/apps/details?id=com.paragon.tcplugins_ntfs_ro) - does not work. 
 
-## RcloneExplorer 1.11 feature preview
+## RcloneExplorer feature preview
 ### Accessing cloud content from other apps (VCP)
 *Feature Quality: Preview, data loss is expected!*
 
-In addition to to reading local storage via the Storage Access Framework, rcloneExplorer version 1.10.0+ can allow other apps to access files on your cloud remotes *from within those apps*. You must enable this feature in ```Settings```> ```File Access```>```Enable Content Provider Preview```. Other apps can then be granted access to cloud files, just like rcloneExplorer uses these interfaces to access local content. 
+In addition to to reading local storage via the Storage Access Framework, a future version of rcloneExplorer can allow other apps to access files on your cloud remotes *from within those apps*. You must enable this feature in ```Settings```> ```File Access```>```Enable Content Provider Preview```. Other apps can then be granted access to cloud files, just like rcloneExplorer uses these interfaces to access local content. 
+
+Please note that this feature has not yet been released because there is an increased risk of losing data and it therefore requires extensive testing. For example, move operations can corrupt your data if the underlying file stream is not transferred completely.
 
 #### App Compatibility
 Generally, all apps *should* be compatible if they have implemented SAF correctly, but the ones below were actually tested. 
